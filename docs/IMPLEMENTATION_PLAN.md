@@ -67,11 +67,11 @@ Read before implementation: [Product Specification — Content structure](./PROD
 
 ### Phase 4 — Collection and category administration API
 
-- [ ] Implement list, create, and update use cases and endpoints for collections.
-- [ ] Support publishing and archiving collections through update operations; do not add hard-delete endpoints.
-- [ ] Implement list, create, and rename use cases and endpoints for reusable categories.
-- [ ] Support the documented collection and category filters.
-- [ ] Return the documented `409` for duplicate language/slug pairs and consistent validation/not-found errors.
+- [x] Implement list, create, and update use cases and endpoints for collections.
+- [x] Support publishing and archiving collections through update operations; do not add hard-delete endpoints.
+- [x] Implement list, create, and rename use cases and endpoints for reusable categories.
+- [x] Support the documented collection and category filters.
+- [x] Return the documented `409` for duplicate language/slug pairs and consistent validation/not-found errors.
 
 Deliverable: an API client can manage collection and category records through the documented `/api/admin/*` endpoints.
 
