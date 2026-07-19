@@ -142,12 +142,12 @@ Read before implementation: [Product Specification — Core learning loop](./PRO
 
 ### Phase 10 — Learner discovery, progress, seed data, and backend release
 
-- [ ] Implement published collection discovery with optional study-language filtering.
-- [ ] Implement collection progress for new, learning, due today, and mastered/reviewing classifications.
-- [ ] Calculate `dueToday` using a configured fixed-learner timezone while persisting timestamps in UTC.
-- [ ] Create a repeatable seed dataset with the fixed learner and enough published German-pronoun exercises across categories and levels to exercise selection rules.
-- [ ] Complete backend unit and integration coverage for content validation, scheduling, sessions, attempts, progress, and learner-data scoping.
-- [ ] Document local backend/MongoDB setup, seeding, environment values, and verification commands.
+- [x] Implement published collection discovery with optional study-language filtering.
+- [x] Implement collection progress for new, learning, due today, and mastered/reviewing classifications.
+- [x] Calculate `dueToday` using a configured fixed-learner timezone while persisting timestamps in UTC.
+- [x] Create a repeatable seed dataset with the fixed learner and enough published German-pronoun exercises across categories and levels to exercise selection rules.
+- [x] Complete backend unit and integration coverage for content validation, scheduling, sessions, attempts, progress, and learner-data scoping.
+- [x] Document local backend/MongoDB setup, seeding, environment values, and verification commands.
 
 Deliverable: the backend contract is stable, seeded, documented, and independently usable by an API client before frontend work begins.
 

@@ -1,0 +1,7 @@
+import { Module } from "@nestjs/common";
+import { DatabaseModule } from "../../../infrastructure/database/database.module";
+import { GetCollectionProgressUseCase } from "./get-collection-progress.use-case";
+import { ListStudyCollectionsUseCase } from "./list-study-collections.use-case";
+import { StudyCollectionsController } from "./study-collections.controller";
+@Module({ imports: [DatabaseModule], controllers: [StudyCollectionsController], providers: [ListStudyCollectionsUseCase, GetCollectionProgressUseCase] })
+export class StudyCollectionsModule {}
