@@ -29,11 +29,11 @@ See [Product Specification — First-release boundaries](./PRODUCT_SPEC.md#9-fir
 
 ### Phase 1 — Backend project shell
 
-- [ ] Scaffold the NestJS TypeScript application under `backend/`.
-- [ ] Add package scripts for development, build, lint, unit tests, and integration tests.
-- [ ] Establish the source layout only where real code is needed: `domain/`, `application/`, and `infrastructure/`.
-- [ ] Configure the `/api` base path, request validation, global error handling, CORS for local frontend development, and a health endpoint.
-- [ ] Add environment validation with an example environment file; fail clearly when required configuration is missing.
+- [x] Scaffold the NestJS TypeScript application under `backend/`.
+- [x] Add package scripts for development, build, lint, unit tests, and integration tests.
+- [x] Establish the source layout only where real code is needed: `domain/`, `application/`, and `infrastructure/`.
+- [x] Configure the `/api` base path, request validation, global error handling, CORS for local frontend development, and a health endpoint.
+- [x] Add environment validation with an example environment file; fail clearly when required configuration is missing.
 
 Deliverable: the API starts locally, `GET /api/health` succeeds, and build, lint, and test commands pass without MongoDB-dependent features.
 
