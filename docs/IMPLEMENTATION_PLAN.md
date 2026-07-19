@@ -79,12 +79,12 @@ Read before implementation: [Product Specification — Content management](./PRO
 
 ### Phase 5 — Exercise administration API and publication rules
 
-- [ ] Implement exercise list, get, create, and update use cases and endpoints with every documented filter.
-- [ ] Derive `studyLanguage` from the selected collection instead of trusting client input.
-- [ ] Validate collection existence, category existence and language consistency, level `1–10`, fill-in-the-blank content, and the combined result of partial updates.
-- [ ] Require non-empty Portuguese translation and explanation before publishing.
-- [ ] Implement archiving through `PATCH`; preserve content and future learner history.
-- [ ] Add integration tests proving drafts and archived exercises cannot leak into learner queries.
+- [x] Implement exercise list, get, create, and update use cases and endpoints with every documented filter.
+- [x] Derive `studyLanguage` from the selected collection instead of trusting client input.
+- [x] Validate collection existence, category existence and language consistency, level `1–10`, fill-in-the-blank content, and the combined result of partial updates.
+- [x] Require non-empty Portuguese translation and explanation before publishing.
+- [x] Implement archiving through `PATCH`; preserve content and future learner history.
+- [x] Add integration tests proving drafts and archived exercises cannot leak into learner queries.
 
 Deliverable: an API client can create, edit, publish, archive, inspect, and filter valid `fill_in_blank` exercises.
 
