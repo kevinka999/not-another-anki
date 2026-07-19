@@ -10,6 +10,9 @@ import { LearnerDocumentModel, LearnerSchema } from "./learners/learner.schema";
 import { MongoLearnerRepository } from "./learners/mongo-learner.repository";
 import { CategoryDocumentModel, CategorySchema, CollectionDocumentModel, CollectionSchema, ExerciseDocumentModel, ExerciseSchema } from "./content/content.schema";
 import { MongoCategoryRepository, MongoCollectionRepository, MongoExerciseRepository } from "./content/mongo-content.repositories";
+import { LEARNING_HISTORY_REPOSITORY } from "../../application/ports/learning-history.repository";
+import { ExerciseAttemptDocumentModel, ExerciseAttemptSchema, LearnerExerciseStateDocumentModel, LearnerExerciseStateSchema, StudySessionDocumentModel, StudySessionSchema } from "./reviews/learning-history.schema";
+import { MongoLearningHistoryRepository } from "./reviews/mongo-learning-history.repository";
 
 @Module({
   imports: [
@@ -25,6 +28,9 @@ import { MongoCategoryRepository, MongoCollectionRepository, MongoExerciseReposi
       { name: CollectionDocumentModel.name, schema: CollectionSchema },
       { name: CategoryDocumentModel.name, schema: CategorySchema },
       { name: ExerciseDocumentModel.name, schema: ExerciseSchema }
+      ,{ name: ExerciseAttemptDocumentModel.name, schema: ExerciseAttemptSchema }
+      ,{ name: LearnerExerciseStateDocumentModel.name, schema: LearnerExerciseStateSchema }
+      ,{ name: StudySessionDocumentModel.name, schema: StudySessionSchema }
     ])
   ],
   providers: [
@@ -36,9 +42,11 @@ import { MongoCategoryRepository, MongoCollectionRepository, MongoExerciseReposi
     { provide: COLLECTION_REPOSITORY, useExisting: MongoCollectionRepository },
     { provide: CATEGORY_REPOSITORY, useExisting: MongoCategoryRepository },
     { provide: EXERCISE_REPOSITORY, useExisting: MongoExerciseRepository },
+    MongoLearningHistoryRepository,
+    { provide: LEARNING_HISTORY_REPOSITORY, useExisting: MongoLearningHistoryRepository },
     BootstrapDefaultLearnerUseCase,
     ResolveDefaultLearnerUseCase
   ],
-  exports: [LEARNER_REPOSITORY, COLLECTION_REPOSITORY, CATEGORY_REPOSITORY, EXERCISE_REPOSITORY, BootstrapDefaultLearnerUseCase, ResolveDefaultLearnerUseCase, MongooseModule]
+  exports: [LEARNER_REPOSITORY, COLLECTION_REPOSITORY, CATEGORY_REPOSITORY, EXERCISE_REPOSITORY, LEARNING_HISTORY_REPOSITORY, BootstrapDefaultLearnerUseCase, ResolveDefaultLearnerUseCase, MongooseModule]
 })
 export class DatabaseModule {}

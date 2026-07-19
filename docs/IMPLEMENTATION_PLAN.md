@@ -104,11 +104,11 @@ Read before implementation: [Product Specification — Answer checking](./PRODUC
 
 ### Phase 7 — Learning-history persistence
 
-- [ ] Add append-only `ExerciseAttempt` persistence.
-- [ ] Add `LearnerExerciseState` persistence with a unique `(learnerId, exerciseId)` index.
-- [ ] Add `StudySession` persistence with shown and introduced exercise histories.
-- [ ] Add query capabilities and indexes needed by due-review selection, lower-level accuracy, new-item limits, repetition avoidance, and progress calculations.
-- [ ] Define and implement a MongoDB transaction boundary for attempt creation and learner-state mutation.
+- [x] Add append-only `ExerciseAttempt` persistence.
+- [x] Add `LearnerExerciseState` persistence with a unique `(learnerId, exerciseId)` index.
+- [x] Add `StudySession` persistence with shown and introduced exercise histories.
+- [x] Add query capabilities and indexes needed by due-review selection, lower-level accuracy, new-item limits, repetition avoidance, and progress calculations.
+- [x] Define and implement a MongoDB transaction boundary for attempt creation and learner-state mutation.
 
 Deliverable: all learner-owned records are scoped to the fixed learner and support the review workflows without denormalizing derived accuracy.
 
