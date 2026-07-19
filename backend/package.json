@@ -10,7 +10,7 @@
     "test": "jest --runInBand",
     "test:unit": "jest --runInBand --testPathIgnorePatterns=integration",
     "test:integration": "jest --runInBand --testPathPatterns=integration",
-    "seed": "tsx src/infrastructure/database/seed.ts"
+    "seed": "nest build && node dist/infrastructure/database/seed.js"
   },
   "dependencies": {
     "@nestjs/common": "^11.1.5",

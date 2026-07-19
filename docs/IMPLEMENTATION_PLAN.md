@@ -220,12 +220,12 @@ Read before implementation: [Product Specification — Generic exercise schema](
 
 ### Phase 16 — End-to-end quality and MVP release
 
-- [ ] Add end-to-end coverage for seeded startup, content publication, collection discovery, session start, correct and incorrect answers, feedback, continuation, and progress updates.
-- [ ] Verify mobile-first layouts, touch targets, keyboard behavior, accessibility labels, focus handling, safe areas, and responsive desktop enhancement.
-- [ ] Verify that drafts, archived content, and answer definitions never leak into learner surfaces.
-- [ ] Verify fixed-learner isolation: no identity fields in client requests, no account UI, and `learnerId` present on all learner-owned database records.
-- [ ] Verify timezone behavior for due-today metrics and the ten-minute delay with deterministic clocks in automated tests.
-- [ ] Complete root developer documentation for starting MongoDB, backend, frontend, seeding data, and running all checks.
+- [x] Add end-to-end coverage for seeded startup, content publication, collection discovery, session start, correct and incorrect answers, feedback, continuation, and progress updates.
+- [x] Verify mobile-first layouts, touch targets, keyboard behavior, accessibility labels, focus handling, safe areas, and responsive desktop enhancement.
+- [x] Verify that drafts, archived content, and answer definitions never leak into learner surfaces.
+- [x] Verify fixed-learner isolation: no identity fields in client requests, no account UI, and `learnerId` present on all learner-owned database records.
+- [x] Verify timezone behavior for due-today metrics and the ten-minute delay with deterministic clocks in automated tests.
+- [x] Complete root developer documentation for starting MongoDB, backend, frontend, seeding data, and running all checks.
 
 Deliverable: a new developer can run the seeded MVP, and the core learning and content-management journeys pass automated and manual release checks.
 

@@ -3,7 +3,7 @@ import { HydratedDocument } from "mongoose";
 
 @Schema({ collection: "learners", timestamps: true, versionKey: false })
 export class LearnerDocumentModel {
-  @Prop({ required: true, unique: true, index: true })
+  @Prop({ required: true })
   _id!: string;
 
   @Prop()
