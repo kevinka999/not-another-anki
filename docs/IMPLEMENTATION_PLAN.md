@@ -41,13 +41,13 @@ Read before implementation: [Backend Architecture — Core Rules](../backend/doc
 
 ### Phase 2 — MongoDB foundation and fixed learner
 
-- [ ] Add a repeatable local MongoDB setup and configure it as a replica set so the later attempt workflow can use transactions in development and tests.
-- [ ] Configure Mongoose, connection lifecycle handling, and a database infrastructure module.
-- [ ] Define how schema/index changes are applied and versioned; keep seed data separate from structural database setup.
-- [ ] Define the learner domain model, persistence schema, mapper, repository port, MongoDB repository, injection token, and module wiring.
-- [ ] Create an idempotent bootstrap/seed operation for one stable default learner.
-- [ ] Implement a default-learner resolver used internally by every learner-facing use case.
-- [ ] Add indexes and integration tests for learner persistence and repeatable bootstrap behavior.
+- [x] Add a repeatable local MongoDB setup and configure it as a replica set so the later attempt workflow can use transactions in development and tests.
+- [x] Configure Mongoose, connection lifecycle handling, and a database infrastructure module.
+- [x] Define how schema/index changes are applied and versioned; keep seed data separate from structural database setup.
+- [x] Define the learner domain model, persistence schema, mapper, repository port, MongoDB repository, injection token, and module wiring.
+- [x] Create an idempotent bootstrap/seed operation for one stable default learner.
+- [x] Implement a default-learner resolver used internally by every learner-facing use case.
+- [x] Add indexes and integration tests for learner persistence and repeatable bootstrap behavior.
 
 Deliverable: the backend connects to MongoDB and always resolves the same persisted learner without receiving identity from an HTTP request.
 
