@@ -129,12 +129,12 @@ Read before implementation: [Product Specification — Choosing the next exercis
 
 ### Phase 9 — Attempt submission and session continuation
 
-- [ ] Implement the atomic submit-attempt use case: validate current exercise, evaluate, append the attempt, update learner state, and reveal feedback.
-- [ ] Prevent duplicate or out-of-order submissions with the documented `EXERCISE_NOT_CURRENT` and `EXERCISE_ALREADY_ANSWERED` conflicts.
-- [ ] Return canonical answer, Portuguese translation, Portuguese explanation, and updated review state after both correct and incorrect submissions.
-- [ ] Implement explicit session continuation only after the current exercise is answered.
-- [ ] Select and record the next exercise on continuation; return `CURRENT_EXERCISE_UNANSWERED` when appropriate.
-- [ ] Add integration tests for a multi-exercise session, submission conflicts, state updates, delay, repetition avoidance, and no-eligible-item behavior.
+- [x] Implement the atomic submit-attempt use case: validate current exercise, evaluate, append the attempt, update learner state, and reveal feedback.
+- [x] Prevent duplicate or out-of-order submissions with the documented `EXERCISE_NOT_CURRENT` and `EXERCISE_ALREADY_ANSWERED` conflicts.
+- [x] Return canonical answer, Portuguese translation, Portuguese explanation, and updated review state after both correct and incorrect submissions.
+- [x] Implement explicit session continuation only after the current exercise is answered.
+- [x] Select and record the next exercise on continuation; return `CURRENT_EXERCISE_UNANSWERED` when appropriate.
+- [x] Add integration tests for a multi-exercise session, submission conflicts, state updates, delay, repetition avoidance, and no-eligible-item behavior.
 
 Deliverable: the backend supports the complete start → answer → feedback → continue learning loop with persisted history.
 
