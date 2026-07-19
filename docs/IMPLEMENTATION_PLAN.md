@@ -55,11 +55,11 @@ Read before implementation: [Domain Model — Learner progress entities](./DOMAI
 
 ### Phase 3 — Content domain and persistence
 
-- [ ] Implement domain models and validation for collections, reusable categories, and the generic exercise envelope.
-- [ ] Support the full future-facing exercise type enum in storage, while accepting only `fill_in_blank` behavior for the MVP.
-- [ ] Add Mongoose schemas, indexes, explicit mappers, repository ports, implementations, and DI tokens for all content entities.
-- [ ] Enforce stable string API identifiers, UTC timestamps, unique category slug per study language, exercise collection/status/level indexes, and category membership indexes.
-- [ ] Test mapping, persistence constraints, and draft/published/archived state representation.
+- [x] Implement domain models and validation for collections, reusable categories, and the generic exercise envelope.
+- [x] Support the full future-facing exercise type enum in storage, while accepting only `fill_in_blank` behavior for the MVP.
+- [x] Add Mongoose schemas, indexes, explicit mappers, repository ports, implementations, and DI tokens for all content entities.
+- [x] Enforce stable string API identifiers, UTC timestamps, unique category slug per study language, exercise collection/status/level indexes, and category membership indexes.
+- [x] Test mapping, persistence constraints, and draft/published/archived state representation.
 
 Deliverable: collections, categories, and exercises can be persisted and retrieved through application ports without exposing Mongoose documents outside infrastructure.
 

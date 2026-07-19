@@ -1,12 +1,15 @@
 import { Module } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { MongooseModule } from "@nestjs/mongoose";
+import { CATEGORY_REPOSITORY, COLLECTION_REPOSITORY, EXERCISE_REPOSITORY } from "../../application/ports/content.repository";
 import { LEARNER_REPOSITORY } from "../../application/ports/learner.repository";
 import { BootstrapDefaultLearnerUseCase } from "../../application/use-cases/learners/bootstrap-default-learner.use-case";
 import { ResolveDefaultLearnerUseCase } from "../../application/use-cases/learners/resolve-default-learner.use-case";
 import type { Environment } from "../config/environment";
 import { LearnerDocumentModel, LearnerSchema } from "./learners/learner.schema";
 import { MongoLearnerRepository } from "./learners/mongo-learner.repository";
+import { CategoryDocumentModel, CategorySchema, CollectionDocumentModel, CollectionSchema, ExerciseDocumentModel, ExerciseSchema } from "./content/content.schema";
+import { MongoCategoryRepository, MongoCollectionRepository, MongoExerciseRepository } from "./content/mongo-content.repositories";
 
 @Module({
   imports: [
@@ -17,14 +20,25 @@ import { MongoLearnerRepository } from "./learners/mongo-learner.repository";
         autoIndex: true
       })
     }),
-    MongooseModule.forFeature([{ name: LearnerDocumentModel.name, schema: LearnerSchema }])
+    MongooseModule.forFeature([
+      { name: LearnerDocumentModel.name, schema: LearnerSchema },
+      { name: CollectionDocumentModel.name, schema: CollectionSchema },
+      { name: CategoryDocumentModel.name, schema: CategorySchema },
+      { name: ExerciseDocumentModel.name, schema: ExerciseSchema }
+    ])
   ],
   providers: [
     MongoLearnerRepository,
     { provide: LEARNER_REPOSITORY, useExisting: MongoLearnerRepository },
+    MongoCollectionRepository,
+    MongoCategoryRepository,
+    MongoExerciseRepository,
+    { provide: COLLECTION_REPOSITORY, useExisting: MongoCollectionRepository },
+    { provide: CATEGORY_REPOSITORY, useExisting: MongoCategoryRepository },
+    { provide: EXERCISE_REPOSITORY, useExisting: MongoExerciseRepository },
     BootstrapDefaultLearnerUseCase,
     ResolveDefaultLearnerUseCase
   ],
-  exports: [LEARNER_REPOSITORY, BootstrapDefaultLearnerUseCase, ResolveDefaultLearnerUseCase, MongooseModule]
+  exports: [LEARNER_REPOSITORY, COLLECTION_REPOSITORY, CATEGORY_REPOSITORY, EXERCISE_REPOSITORY, BootstrapDefaultLearnerUseCase, ResolveDefaultLearnerUseCase, MongooseModule]
 })
 export class DatabaseModule {}
