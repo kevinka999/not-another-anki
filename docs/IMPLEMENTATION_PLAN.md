@@ -208,11 +208,11 @@ Read before implementation: [Product Specification — Content management](./PRO
 
 ### Phase 15 — Admin exercise authoring UI
 
-- [ ] Build exercise list and filter controls for collection, category, status, type, and level.
-- [ ] Build create/edit forms for the MVP `fill_in_blank` prompt, canonical answer, alternatives, comparison mode, categories, level, Portuguese translation, explanation, and hints.
-- [ ] Build publish and archive actions with clear server-validation feedback.
-- [ ] Make draft/published/archived state visible and prevent the UI from implying unsupported hard deletion.
-- [ ] Add focused tests for form mapping, partial edits, publication validation, filters, and status actions.
+- [x] Build exercise list and filter controls for collection, category, status, type, and level.
+- [x] Build create/edit forms for the MVP `fill_in_blank` prompt, canonical answer, alternatives, comparison mode, categories, level, Portuguese translation, explanation, and hints.
+- [x] Build publish and archive actions with clear server-validation feedback.
+- [x] Make draft/published/archived state visible and prevent the UI from implying unsupported hard deletion.
+- [x] Add focused tests for form mapping, partial edits, publication validation, filters, and status actions.
 
 Deliverable: a content maintainer can create enough valid German-pronoun material for real learner sessions without using a raw API client.
 
