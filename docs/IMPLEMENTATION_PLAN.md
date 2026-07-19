@@ -182,13 +182,13 @@ Read before implementation: [Product Specification — Core learning loop](./PRO
 
 ### Phase 13 — Learner exercise and feedback flow
 
-- [ ] Build the one-at-a-time `fill_in_blank` exercise screen with a text input, touch-friendly Check button, and Enter/Return submission.
-- [ ] Never render answer data, translation, or explanation before successful submission.
-- [ ] Disable repeat submission while pending and after an accepted attempt.
-- [ ] Build clearly distinct correct and incorrect feedback; reveal the canonical answer on incorrect responses and Portuguese translation/explanation for both outcomes.
-- [ ] Require an explicit Continue action before requesting the next exercise.
-- [ ] Handle session conflicts, network retry without accidental duplicate attempts, and `nextExercise: null` messaging.
-- [ ] Add frontend tests for hidden content, keyboard submission, feedback states, duplicate prevention, Continue gating, and empty sessions.
+- [x] Build the one-at-a-time `fill_in_blank` exercise screen with a text input, touch-friendly Check button, and Enter/Return submission.
+- [x] Never render answer data, translation, or explanation before successful submission.
+- [x] Disable repeat submission while pending and after an accepted attempt.
+- [x] Build clearly distinct correct and incorrect feedback; reveal the canonical answer on incorrect responses and Portuguese translation/explanation for both outcomes.
+- [x] Require an explicit Continue action before requesting the next exercise.
+- [x] Handle session conflicts, network retry without accidental duplicate attempts, and `nextExercise: null` messaging.
+- [x] Add frontend tests for hidden content, keyboard submission, feedback states, duplicate prevention, Continue gating, and empty sessions.
 
 Deliverable: the complete learning loop is usable end-to-end in the browser and installed PWA.
 
