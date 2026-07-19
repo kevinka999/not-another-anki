@@ -196,11 +196,11 @@ Read before implementation: [Product Specification — Initial exercise](./PRODU
 
 ### Phase 14 — Admin collections and categories UI
 
-- [ ] Build admin collection list, create, edit, publish, and archive flows.
-- [ ] Build reusable category list, create, and rename flows.
-- [ ] Surface validation, duplicate-slug, not-found, and publication errors from the API.
-- [ ] Reuse domain-agnostic form, field, button, status, confirmation, and feedback components.
-- [ ] Keep admin routes out of ordinary learner navigation while acknowledging that authentication is deferred.
+- [x] Build admin collection list, create, edit, publish, and archive flows.
+- [x] Build reusable category list, create, and rename flows.
+- [x] Surface validation, duplicate-slug, not-found, and publication errors from the API.
+- [x] Reuse domain-agnostic form, field, button, status, confirmation, and feedback components.
+- [x] Keep admin routes out of ordinary learner navigation while acknowledging that authentication is deferred.
 
 Deliverable: a content maintainer can manage collection and category metadata from a responsive admin surface.
 
