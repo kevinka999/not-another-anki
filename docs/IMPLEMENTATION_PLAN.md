@@ -157,12 +157,12 @@ Read before implementation: [Product Specification — Progress](./PRODUCT_SPEC.
 
 ### Phase 11 — Frontend shell, design foundation, and PWA baseline
 
-- [ ] Scaffold the React/TypeScript Vite application under `frontend/`.
-- [ ] Configure Tailwind and define reusable design tokens in `src/design/tokens.css`.
-- [ ] Establish Atomic Design folders for domain-agnostic shared components and `pages/` for feature composition.
-- [ ] Add routing with separate learner and admin areas; ordinary learner navigation must not expose authoring controls.
-- [ ] Add a typed API-client boundary, server-error mapping, environment configuration, and loading/empty/error primitives.
-- [ ] Configure the mobile-first PWA manifest, installability baseline, responsive shell, safe-area behavior, and touch-friendly defaults.
+- [x] Scaffold the React/TypeScript Vite application under `frontend/`.
+- [x] Configure Tailwind and define reusable design tokens in `src/design/tokens.css`.
+- [x] Establish Atomic Design folders for domain-agnostic shared components and `pages/` for feature composition.
+- [x] Add routing with separate learner and admin areas; ordinary learner navigation must not expose authoring controls.
+- [x] Add a typed API-client boundary, server-error mapping, environment configuration, and loading/empty/error primitives.
+- [x] Configure the mobile-first PWA manifest, installability baseline, responsive shell, safe-area behavior, and touch-friendly defaults.
 
 Deliverable: an installable, responsive frontend shell runs locally and can call the stable backend health endpoint.
 

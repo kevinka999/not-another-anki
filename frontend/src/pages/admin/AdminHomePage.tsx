@@ -1,0 +1,1 @@
+export function AdminHomePage() { return <section><h1 className="text-3xl font-bold">Content admin</h1><p className="mt-2 text-slate-600">Manage collections, categories, and exercises.</p></section>; }
