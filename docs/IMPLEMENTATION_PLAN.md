@@ -92,11 +92,11 @@ Read before implementation: [Product Specification — Initial exercise](./PRODU
 
 ### Phase 6 — Answer evaluation and review scheduling domain
 
-- [ ] Implement deterministic answer evaluation for `case_insensitive_trimmed` and `exact`, including canonical answers and accepted alternatives.
-- [ ] Preserve the submitted answer exactly as entered for attempt history.
-- [ ] Implement pure scheduling logic for correct-streak intervals, incorrect-answer reset, mastery percentage, and configurable thresholds.
-- [ ] Implement pure level-unlocking calculations based on distinct lower-level exercises attempted and historical lower-level accuracy.
-- [ ] Add focused unit tests for boundary cases, intervals, streak reset, mastery cap, unlocking threshold, and accuracy calculation.
+- [x] Implement deterministic answer evaluation for `case_insensitive_trimmed` and `exact`, including canonical answers and accepted alternatives.
+- [x] Preserve the submitted answer exactly as entered for attempt history.
+- [x] Implement pure scheduling logic for correct-streak intervals, incorrect-answer reset, mastery percentage, and configurable thresholds.
+- [x] Implement pure level-unlocking calculations based on distinct lower-level exercises attempted and historical lower-level accuracy.
+- [x] Add focused unit tests for boundary cases, intervals, streak reset, mastery cap, unlocking threshold, and accuracy calculation.
 
 Deliverable: framework-free domain/application services can evaluate answers and calculate all review-state transitions deterministically.
 
