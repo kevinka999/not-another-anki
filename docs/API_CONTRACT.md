@@ -215,6 +215,10 @@ Returns `200`:
 
 Metrics are independent classifications and are not guaranteed to sum to the collection's exercise count. `dueToday` uses the learner's current calendar day.
 
+### Collection categories
+
+`GET /study-collections/:collectionId/categories` returns categories referenced by published exercises in the published collection. Learners may pass one returned category ID when starting a session.
+
 ## 6. Status summary
 
 | Status | Meaning |

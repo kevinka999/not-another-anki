@@ -170,11 +170,11 @@ Read before implementation: [Frontend Agent Instructions](../frontend/AGENTS.md)
 
 ### Phase 12 — Learner collection discovery and progress UI
 
-- [ ] Build the published collection list with language filtering where useful for the first dataset.
-- [ ] Build a collection detail/start surface with an optional category filter.
-- [ ] Display new, learning, due today, and mastered/reviewing metrics without implying that all counts must sum to the collection total.
-- [ ] Handle no collections, unavailable collection, loading, and API failure states.
-- [ ] Keep learner identity invisible; send no learner ID and show no account controls.
+- [x] Build the published collection list with language filtering where useful for the first dataset.
+- [x] Build a collection detail/start surface with an optional category filter.
+- [x] Display new, learning, due today, and mastered/reviewing metrics without implying that all counts must sum to the collection total.
+- [x] Handle no collections, unavailable collection, loading, and API failure states.
+- [x] Keep learner identity invisible; send no learner ID and show no account controls.
 
 Deliverable: the fixed learner can browse available content, understand collection progress, and start a study session on mobile or desktop.
 
