@@ -116,12 +116,12 @@ Read before implementation: [Domain Model — Learner progress entities](./DOMAI
 
 ### Phase 8 — Exercise selection and session start
 
-- [ ] Implement next-exercise selection for a published collection and optional category filter.
-- [ ] Apply priority in order: previously incorrect due items, other due reviews, then new items from the lowest unlocked level.
-- [ ] Enforce the 10-minute incorrect-answer delay, three-other-exercise repetition rule, varied same-priority selection, unlocked levels, and ten-new-exercise session limit.
-- [ ] Implement `POST /api/study-sessions` and record the selected current exercise in session history.
-- [ ] Return only learner-safe exercise data; never expose answer, translation, or explanation before submission.
-- [ ] Return `nextExercise: null` rather than violating eligibility rules when nothing is available.
+- [x] Implement next-exercise selection for a published collection and optional category filter.
+- [x] Apply priority in order: previously incorrect due items, other due reviews, then new items from the lowest unlocked level.
+- [x] Enforce the 10-minute incorrect-answer delay, three-other-exercise repetition rule, varied same-priority selection, unlocked levels, and ten-new-exercise session limit.
+- [x] Implement `POST /api/study-sessions` and record the selected current exercise in session history.
+- [x] Return only learner-safe exercise data; never expose answer, translation, or explanation before submission.
+- [x] Return `nextExercise: null` rather than violating eligibility rules when nothing is available.
 
 Deliverable: the fixed learner can start a valid persisted session and receive one safe, correctly selected exercise.
 
