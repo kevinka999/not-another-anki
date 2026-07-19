@@ -1,4 +1,5 @@
 import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
+
 import { HydratedDocument } from "mongoose";
 
 @Schema({ collection: "learners", timestamps: true, versionKey: false })
@@ -10,6 +11,7 @@ export class LearnerDocumentModel {
   displayName?: string;
 
   createdAt!: Date;
+
   updatedAt!: Date;
 }
 

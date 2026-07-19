@@ -1,4 +1,5 @@
 import { calendarDay } from "./get-collection-progress.use-case";
+
 describe("calendarDay", () => {
   it("uses the configured learner timezone", () => {
     const instant = new Date("2026-07-19T22:30:00Z");

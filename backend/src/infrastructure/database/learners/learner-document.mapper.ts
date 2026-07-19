@@ -1,4 +1,5 @@
 import type { Learner } from "../../../domain/learners/learner";
+
 import type { LearnerDocumentModel } from "./learner.schema";
 
 export class LearnerDocumentMapper {
@@ -7,7 +8,7 @@ export class LearnerDocumentMapper {
       id: document._id,
       ...(document.displayName ? { displayName: document.displayName } : {}),
       createdAt: document.createdAt,
-      updatedAt: document.updatedAt
+      updatedAt: document.updatedAt,
     };
   }
 }

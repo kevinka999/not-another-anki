@@ -29,7 +29,12 @@ type ExerciseResponse = {
   studyLanguage: string;
   collectionId: string;
   categoryIds: string[];
-  type: "fill_in_blank" | "multiple_choice" | "translation" | "matching" | "listening";
+  type:
+    | "fill_in_blank"
+    | "multiple_choice"
+    | "translation"
+    | "matching"
+    | "listening";
   level: number;
   status: "draft" | "published" | "archived";
   content: ExerciseContent;
@@ -38,17 +43,19 @@ type ExerciseResponse = {
 };
 ```
 
-`ExerciseContent` has the generic shape defined in `DOMAIN_MODEL.md`. The first release accepts `fill_in_blank` content with a text prompt and canonical answer definition.
+`ExerciseContent` has the generic shape defined in `DOMAIN_MODEL.md`. The first
+release accepts `fill_in_blank` content with a text prompt and canonical answer
+definition.
 
 ## 3. Admin content endpoints
 
 ### Collections
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `GET` | `/admin/collections` | List collections; optional `studyLanguage` and `status` filters. |
-| `POST` | `/admin/collections` | Create a collection. |
-| `PATCH` | `/admin/collections/:collectionId` | Edit name, description, or status. |
+| Method  | Path                               | Purpose                                                          |
+| ------- | ---------------------------------- | ---------------------------------------------------------------- |
+| `GET`   | `/admin/collections`               | List collections; optional `studyLanguage` and `status` filters. |
+| `POST`  | `/admin/collections`               | Create a collection.                                             |
+| `PATCH` | `/admin/collections/:collectionId` | Edit name, description, or status.                               |
 
 Create request:
 
@@ -61,15 +68,17 @@ Create request:
 }
 ```
 
-`201` returns `CollectionResponse`. `PATCH` returns `CollectionResponse`; publishing is rejected with `422` when the collection is not valid for learner use according to applicable validation.
+`201` returns `CollectionResponse`. `PATCH` returns `CollectionResponse`;
+publishing is rejected with `422` when the collection is not valid for learner
+use according to applicable validation.
 
 ### Categories
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `GET` | `/admin/categories` | List reusable categories; optional `studyLanguage` filter. |
-| `POST` | `/admin/categories` | Create a reusable category. |
-| `PATCH` | `/admin/categories/:categoryId` | Rename a category. |
+| Method  | Path                            | Purpose                                                    |
+| ------- | ------------------------------- | ---------------------------------------------------------- |
+| `GET`   | `/admin/categories`             | List reusable categories; optional `studyLanguage` filter. |
+| `POST`  | `/admin/categories`             | Create a reusable category.                                |
+| `PATCH` | `/admin/categories/:categoryId` | Rename a category.                                         |
 
 Create request:
 
@@ -85,12 +94,12 @@ Create request:
 
 ### Exercises
 
-| Method | Path | Purpose |
-| --- | --- | --- |
-| `GET` | `/admin/exercises` | List exercises; supports `collectionId`, `categoryId`, `status`, `type`, and `level` filters. |
-| `POST` | `/admin/exercises` | Create an exercise. |
-| `GET` | `/admin/exercises/:exerciseId` | Get one exercise, including answer data. |
-| `PATCH` | `/admin/exercises/:exerciseId` | Edit an exercise or change its status. |
+| Method  | Path                           | Purpose                                                                                       |
+| ------- | ------------------------------ | --------------------------------------------------------------------------------------------- |
+| `GET`   | `/admin/exercises`             | List exercises; supports `collectionId`, `categoryId`, `status`, `type`, and `level` filters. |
+| `POST`  | `/admin/exercises`             | Create an exercise.                                                                           |
+| `GET`   | `/admin/exercises/:exerciseId` | Get one exercise, including answer data.                                                      |
+| `PATCH` | `/admin/exercises/:exerciseId` | Edit an exercise or change its status.                                                        |
 
 Create request:
 
@@ -110,9 +119,14 @@ Create request:
 }
 ```
 
-The API derives `studyLanguage` from the referenced collection. Categories must belong to that language. A `PATCH` request uses the same fields as the create request, all optional, and validates the combined resulting exercise. A change to `status: "published"` requires translation and explanation. `201` or `200` returns `ExerciseResponse`.
+The API derives `studyLanguage` from the referenced collection. Categories must
+belong to that language. A `PATCH` request uses the same fields as the create
+request, all optional, and validates the combined resulting exercise. A change
+to `status: "published"` requires translation and explanation. `201` or `200`
+returns `ExerciseResponse`.
 
-Archiving uses `PATCH` with `{ "status": "archived" }`; there is no hard-delete endpoint.
+Archiving uses `PATCH` with `{ "status": "archived" }`; there is no hard-delete
+endpoint.
 
 ## 4. Learner session endpoints
 
@@ -127,7 +141,8 @@ Archiving uses `PATCH` with `{ "status": "archived" }`; there is no hard-delete 
 }
 ```
 
-`categoryId` is optional. The collection must be published; the category, if present, must use the collection language. `201` returns:
+`categoryId` is optional. The collection must be published; the category, if
+present, must use the collection language. `201` returns:
 
 ```json
 {
@@ -146,7 +161,9 @@ Archiving uses `PATCH` with `{ "status": "archived" }`; there is no hard-delete 
 }
 ```
 
-The learner-facing exercise representation must never include `answer`, `translation`, or `explanation` before submission. `nextExercise` is `null` when no eligible exercise exists.
+The learner-facing exercise representation must never include `answer`,
+`translation`, or `explanation` before submission. `nextExercise` is `null` when
+no eligible exercise exists.
 
 ### Submit an answer
 
@@ -156,7 +173,9 @@ The learner-facing exercise representation must never include `answer`, `transla
 { "submittedAnswer": "Ihn" }
 ```
 
-The exercise must be the currently displayed, unanswered exercise in the session. Otherwise return `409` with `EXERCISE_NOT_CURRENT` or `EXERCISE_ALREADY_ANSWERED`. `201` returns:
+The exercise must be the currently displayed, unanswered exercise in the
+session. Otherwise return `409` with `EXERCISE_NOT_CURRENT` or
+`EXERCISE_ALREADY_ANSWERED`. `201` returns:
 
 ```json
 {
@@ -180,13 +199,18 @@ The exercise must be the currently displayed, unanswered exercise in the session
 }
 ```
 
-Feedback is returned for both outcomes. `canonicalAnswer` is always returned after submission; the client uses `result` to choose its correct or incorrect presentation.
+Feedback is returned for both outcomes. `canonicalAnswer` is always returned
+after submission; the client uses `result` to choose its correct or incorrect
+presentation.
 
 ### Continue the session
 
 `POST /study-sessions/:sessionId/continue`
 
-This endpoint is valid only after the current exercise has been answered. It selects and records the next exercise, then returns the same session shape as session creation. If the current exercise is still unanswered, return `409` with `CURRENT_EXERCISE_UNANSWERED`.
+This endpoint is valid only after the current exercise has been answered. It
+selects and records the next exercise, then returns the same session shape as
+session creation. If the current exercise is still unanswered, return `409` with
+`CURRENT_EXERCISE_UNANSWERED`.
 
 ## 5. Learner discovery and progress
 
@@ -194,7 +218,8 @@ This endpoint is valid only after the current exercise has been answered. It sel
 
 `GET /study-collections?studyLanguage=de`
 
-Returns published collections available to the default learner. Answer definitions and draft/archived collections are never included.
+Returns published collections available to the default learner. Answer
+definitions and draft/archived collections are never included.
 
 ### Collection progress
 
@@ -213,21 +238,24 @@ Returns `200`:
 }
 ```
 
-Metrics are independent classifications and are not guaranteed to sum to the collection's exercise count. `dueToday` uses the learner's current calendar day.
+Metrics are independent classifications and are not guaranteed to sum to the
+collection's exercise count. `dueToday` uses the learner's current calendar day.
 
 ### Collection categories
 
-`GET /study-collections/:collectionId/categories` returns categories referenced by published exercises in the published collection. Learners may pass one returned category ID when starting a session.
+`GET /study-collections/:collectionId/categories` returns categories referenced
+by published exercises in the published collection. Learners may pass one
+returned category ID when starting a session.
 
 ## 6. Status summary
 
-| Status | Meaning |
-| --- | --- |
-| `200` | Successful read or update. |
-| `201` | A collection, category, exercise, session, or attempt was created. |
-| `400` | Invalid JSON, malformed identifier, or invalid primitive request value. |
-| `401` | No authenticated caller when authentication is enabled. |
-| `403` | Authenticated caller lacks admin permission. |
-| `404` | Requested resource is unavailable or does not exist. |
-| `409` | Session/request conflicts with current state. |
-| `422` | Request violates content, language, publication, or scheduling rules. |
+| Status | Meaning                                                                 |
+| ------ | ----------------------------------------------------------------------- |
+| `200`  | Successful read or update.                                              |
+| `201`  | A collection, category, exercise, session, or attempt was created.      |
+| `400`  | Invalid JSON, malformed identifier, or invalid primitive request value. |
+| `401`  | No authenticated caller when authentication is enabled.                 |
+| `403`  | Authenticated caller lacks admin permission.                            |
+| `404`  | Requested resource is unavailable or does not exist.                    |
+| `409`  | Session/request conflicts with current state.                           |
+| `422`  | Request violates content, language, publication, or scheduling rules.   |

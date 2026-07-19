@@ -2,7 +2,9 @@
 
 ## Project Summary
 
-Not Another Anki is a learning game that combines active language exercises with spaced repetition. The first content focuses on German pronouns, with Portuguese translations and explanations.
+Not Another Anki is a learning game that combines active language exercises with
+spaced repetition. The first content focuses on German pronouns, with Portuguese
+translations and explanations.
 
 The repository is intentionally simple:
 
@@ -15,7 +17,8 @@ The repository is intentionally simple:
 Read only the documents and sections relevant to the current task.
 
 - Product behavior and non-goals: `docs/PRODUCT_SPEC.md`
-- Domain rules, persistence model, workflow rules, and ownership: `docs/DOMAIN_MODEL.md`
+- Domain rules, persistence model, workflow rules, and ownership:
+  `docs/DOMAIN_MODEL.md`
 - Endpoint request/response shapes and HTTP behavior: `docs/API_CONTRACT.md`
 - MVP build order and phase scope: `docs/IMPLEMENTATION_PLAN.md`
 
@@ -25,4 +28,5 @@ When working under `backend/`, follow `backend/AGENTS.md` if present.
 
 When working under `frontend/`, follow `frontend/AGENTS.md` if present.
 
-Shared behavior belongs in the root `docs/` files. App-local architecture and implementation style belong inside the app folder.
+Shared behavior belongs in the root `docs/` files. App-local architecture and
+implementation style belong inside the app folder.

@@ -1,2 +1,6 @@
 import { IsString } from "class-validator";
-export class SubmitAttemptDto { @IsString() submittedAnswer!: string; }
+
+export class SubmitAttemptDto {
+  @IsString()
+  submittedAnswer!: string;
+}
